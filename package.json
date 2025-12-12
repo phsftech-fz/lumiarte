@@ -1,0 +1,24 @@
+{
+  "name": "lumiarte-landing",
+  "version": "1.0.0",
+  "description": "Landing page da Lumiarte Esquadrias - Especialistas em Serralheria",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -p 3000",
+    "preview": "npx serve . -p 3000"
+  },
+  "keywords": [
+    "landing-page",
+    "esquadrias",
+    "serralheria",
+    "aluminio"
+  ],
+  "author": "Lumiarte Esquadrias",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
+
+

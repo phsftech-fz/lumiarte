@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumiarte Esquadrias - Especialista em Serralheria e Esquadrias de Alumínio</title>
+    <meta name="description" content="Lumiarte Esquadrias: especialistas em esquadrias de alumínio, corrimãos de aço inox, armários de alumínio, guarda corpos, portões e portões de garagem. Qualidade e excelência em serralheria.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.3);
+        }
+        
+        .infinity-logo {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
+        }
+        
+        .section-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #dc2626, transparent);
+        }
+        
+        .map-container {
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+        }
+        
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+        
+        .carousel-slide img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            max-height: 700px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .carousel-container {
+            background: #f9fafb;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(220, 38, 38, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-btn:hover {
+            background: rgba(185, 28, 28, 1);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-btn.prev {
+            left: 20px;
+        }
+        
+        .carousel-btn.next {
+            right: 20px;
+        }
+        
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #d1d5db;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-indicator.active {
+            background: #dc2626;
+            width: 32px;
+            border-radius: 6px;
+        }
+        
+        .portfolio-image {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .portfolio-image:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .carousel-slide img {
+                max-height: 500px;
+            }
+            
+            .carousel-container {
+                padding: 10px;
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .carousel-btn.prev {
+                left: 10px;
+            }
+            
+            .carousel-btn.next {
+                right: 10px;
+            }
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(220, 38, 38, 0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .lightbox-close:hover {
+            background: rgba(220, 38, 38, 1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511999999999?text=Olá! Gostaria de solicitar um orçamento." target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="logo-container">
+                    <img src="public/logo.jpeg" alt="Lumiarte Esquadrias" class="h-16 w-auto" id="logo">
+                    <div class="hidden md:block">
+                        <h1 class="text-xl font-bold text-gray-900">Lumiarte</h1>
+                        <p class="text-sm text-red-600 font-medium">Esquadrias</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#servicos" class="text-gray-700 hover:text-red-600 font-medium transition">Serviços</a>
+                    <a href="#portfolio" class="text-gray-700 hover:text-red-600 font-medium transition">Portfólio</a>
+                    <a href="#sobre" class="text-gray-700 hover:text-red-600 font-medium transition">Sobre</a>
+                    <a href="#contato" class="text-gray-700 hover:text-red-600 font-medium transition">Contato</a>
+                    <a href="#contato" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold">Orçamento Grátis</a>
+                </div>
+                <button class="md:hidden text-gray-700" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="hidden md:hidden mt-4" id="mobileMenu">
+                <a href="#servicos" class="block py-2 text-gray-700 hover:text-red-600">Serviços</a>
+                <a href="#portfolio" class="block py-2 text-gray-700 hover:text-red-600">Portfólio</a>
+                <a href="#sobre" class="block py-2 text-gray-700 hover:text-red-600">Sobre</a>
+                <a href="#contato" class="block py-2 text-gray-700 hover:text-red-600">Contato</a>
+                <a href="#contato" class="btn-primary text-white px-6 py-2 rounded-lg font-semibold inline-block mt-2">Orçamento Grátis</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-20 md:py-32">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center animate-fadeInUp">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">
+                    Especialistas em <span class="text-red-400">Esquadrias</span> e Serralheria
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 text-gray-200">
+                    Transformamos sua casa e empresa com soluções em alumínio e aço inox de alta qualidade
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contato" class="btn-primary text-white px-8 py-4 rounded-lg font-bold text-lg">
+                        Solicitar Orçamento Grátis
+                    </a>
+                    <a href="#servicos" class="bg-white text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition">
+                        Conheça Nossos Serviços
+                    </a>
+                </div>
+                <div class="mt-12 flex flex-wrap justify-center gap-8 text-center">
+                    <div>
+                        <div class="text-3xl font-bold text-red-400">+500</div>
+                        <div class="text-sm text-gray-300">Projetos Entregues</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-red-400">15+</div>
+                        <div class="text-sm text-gray-300">Anos de Experiência</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-red-400">100%</div>
+                        <div class="text-sm text-gray-300">Satisfação Garantida</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Soluções completas em serralheria para residências e empresas
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Esquadrias de Alumínio -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-window-maximize"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Esquadrias de Alumínio</h3>
+                    <p class="text-gray-600 mb-6">
+                        Portas, janelas e fachadas em alumínio de alta qualidade. Durabilidade, isolamento térmico e acústico superior.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Isolamento térmico e acústico</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Baixa manutenção</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Design moderno</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Corrimãos de Aço Inox -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-hand-holding"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Corrimãos de Aço Inox</h3>
+                    <p class="text-gray-600 mb-6">
+                        Corrimãos elegantes e resistentes em aço inoxidável. Perfeitos para escadas internas e externas.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Resistência à corrosão</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Fácil limpeza</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Design contemporâneo</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Armários de Alumínio -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Armários de Alumínio</h3>
+                    <p class="text-gray-600 mb-6">
+                        Armários modulares e personalizados em alumínio. Ideais para áreas molhadas, cozinhas e áreas externas.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Resistente à umidade</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Customizável</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Longa durabilidade</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Guarda Corpos -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Guarda Corpos</h3>
+                    <p class="text-gray-600 mb-6">
+                        Guarda corpos seguros e elegantes em aço inox ou alumínio. Segurança sem comprometer a estética.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Alta resistência</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Normas de segurança</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Instalação profissional</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Portões -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Portões</h3>
+                    <p class="text-gray-600 mb-6">
+                        Portões residenciais e comerciais em diversos modelos. Segurança e design para seu projeto.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Múltiplos modelos</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Sistema de automação</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Alta segurança</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Portões de Garagem -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Portões de Garagem</h3>
+                    <p class="text-gray-600 mb-6">
+                        Portões de garagem automatizados com tecnologia de ponta. Praticidade e segurança para seu veículo.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Automação completa</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Controle remoto</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Instalação rápida</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Instalação Box de Banheiro -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-shower"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Instalação Box de Banheiro</h3>
+                    <p class="text-gray-600 mb-6">
+                        Box de banheiro em vidro temperado com instalação profissional. Elegância, segurança e vedação perfeita para seu banheiro.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Vidro temperado de segurança</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Vedação perfeita</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Instalação profissional</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Janelas em Alumínio -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-window-restore"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Janelas em Alumínio</h3>
+                    <p class="text-gray-600 mb-6">
+                        Janelas de alumínio de alta qualidade com diversos modelos e acabamentos. Iluminação natural, ventilação e isolamento térmico para seu ambiente.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Isolamento térmico e acústico</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Diversos modelos disponíveis</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Baixa manutenção</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+
+                <!-- Coifas para Churrasqueiras -->
+                <div class="service-card bg-white rounded-xl shadow-lg p-8 border-t-4 border-red-600">
+                    <div class="text-5xl text-red-600 mb-4">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Coifas para Churrasqueiras</h3>
+                    <p class="text-gray-600 mb-6">
+                        Coifas em aço inox para churrasqueiras residenciais e comerciais. Design moderno, fácil limpeza e excelente exaustão de fumaça e odores.
+                    </p>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Aço inoxidável resistente</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Exaustão eficiente de fumaça</li>
+                        <li><i class="fas fa-check text-red-600 mr-2"></i>Fácil manutenção</li>
+                    </ul>
+                    <a href="#contato" class="text-red-600 font-semibold hover:underline">Solicitar orçamento →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfólio/Galeria Section -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Nossos Projetos</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Confira alguns dos nossos trabalhos realizados com excelência e qualidade
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="carousel-container bg-white rounded-xl shadow-xl">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide">
+                            <img src="public/1.png" alt="Projeto 1 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/1.png')">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/2.jpeg" alt="Projeto 2 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/2.jpeg')">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/3.jpeg" alt="Projeto 3 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/3.jpeg')">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/4.jpeg" alt="Projeto 4 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/4.jpeg')">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/5.jpeg" alt="Projeto 5 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/5.jpeg')">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="public/6.png" alt="Projeto 6 - Lumiarte Esquadrias" class="portfolio-image" onclick="openLightbox('public/6.png')">
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="moveCarousel(-1)" aria-label="Imagem anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-btn next" onclick="moveCarousel(1)" aria-label="Próxima imagem">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+            <img id="lightboxImage" src="" alt="Imagem ampliada">
+        </div>
+    </div>
+
+    <!-- Diferenciais Section -->
+    <section class="py-20 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Por Que Escolher a Lumiarte?</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Compromisso com qualidade, prazo e satisfação do cliente
+                </p>
+                <div class="section-divider w-32 mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="bg-red-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Qualidade Garantida</h3>
+                    <p class="text-gray-600">Materiais de primeira linha e acabamento impecável em todos os projetos</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-red-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-clock text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Prazo Cumprido</h3>
+                    <p class="text-gray-600">Cumprimos rigorosamente os prazos estabelecidos, sem comprometer a qualidade</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-red-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Atendimento Personalizado</h3>
+                    <p class="text-gray-600">Projeto customizado de acordo com suas necessidades e preferências</p>
+                </div>
+                
+                <div class="text-center">
+                    <div class="bg-red-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-tools text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Equipe Especializada</h3>
+                    <p class="text-gray-600">Profissionais experientes e qualificados para garantir o melhor resultado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulário de Contato -->
+    <section id="contato" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Solicite Seu Orçamento Grátis</h2>
+                    <p class="text-xl text-gray-600">
+                        Preencha o formulário abaixo e nossa equipe entrará em contato em até 24 horas
+                    </p>
+                    <div class="section-divider w-32 mx-auto mt-6"></div>
+                </div>
+                
+                <div class="bg-gray-50 rounded-2xl shadow-xl p-8 md:p-12">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="nome" class="block text-gray-700 font-semibold mb-2">Nome Completo *</label>
+                                <input type="text" id="nome" name="nome" required 
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600"
+                                    placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label for="telefone" class="block text-gray-700 font-semibold mb-2">Telefone/WhatsApp *</label>
+                                <input type="tel" id="telefone" name="telefone" required
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600"
+                                    placeholder="(11) 99999-9999">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block text-gray-700 font-semibold mb-2">E-mail *</label>
+                            <input type="email" id="email" name="email" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600"
+                                placeholder="seu@email.com">
+                        </div>
+                        
+                        <div>
+                            <label for="servico" class="block text-gray-700 font-semibold mb-2">Serviço de Interesse *</label>
+                            <select id="servico" name="servico" required
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600">
+                                <option value="">Selecione um serviço</option>
+                                <option value="esquadrias">Esquadrias de Alumínio</option>
+                                <option value="corrimaos">Corrimãos de Aço Inox</option>
+                                <option value="armarios">Armários de Alumínio</option>
+                                <option value="guarda-corpos">Guarda Corpos</option>
+                                <option value="portoes">Portões</option>
+                                <option value="portoes-garagem">Portões de Garagem</option>
+                                <option value="box-banheiro">Instalação Box de Banheiro</option>
+                                <option value="janelas-aluminio">Janelas em Alumínio</option>
+                                <option value="coifas-churrasqueiras">Coifas para Churrasqueiras</option>
+                                <option value="outros">Outros</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="mensagem" class="block text-gray-700 font-semibold mb-2">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="5"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-red-600 focus:outline-none focus:ring-2 focus:ring-red-600"
+                                placeholder="Descreva seu projeto ou dúvidas..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary text-white px-8 py-4 rounded-lg font-bold text-lg w-full">
+                            Enviar Solicitação de Orçamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Mapa -->
+    <section id="localizacao" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Nossa Localização</h2>
+                    <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                        Venha nos visitar ou entre em contato conosco
+                    </p>
+                    <div class="section-divider w-32 mx-auto mt-6"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Informações de Contato</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-red-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Endereço</h4>
+                                    <p class="text-gray-600 mb-2">
+                                        Rua do Schneider, 618 - Hípica
+                                    </p>
+                                    <p class="text-gray-600">
+                                        <a href="https://share.google/WooT981YLKQooAQu3" target="_blank" class="text-red-600 hover:text-red-700 transition font-medium">
+                                            Ver no Google Maps →
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone text-red-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">Telefone</h4>
+                                    <p class="text-gray-600">
+                                        <a href="tel:+5511999999999" class="hover:text-red-600 transition">(11) 99999-9999</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-whatsapp text-red-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">WhatsApp</h4>
+                                    <p class="text-gray-600">
+                                        <a href="https://wa.me/5511999999999" target="_blank" class="hover:text-red-600 transition">
+                                            Entre em contato via WhatsApp
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-red-600 text-2xl mr-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-1">E-mail</h4>
+                                    <p class="text-gray-600">
+                                        <a href="mailto:contato@lumiarte.com.br" class="hover:text-red-600 transition">
+                                            contato@lumiarte.com.br
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container" style="height: 450px;">
+                        <iframe 
+                            src="https://www.google.com/maps?q=Rua+do+Schneider,+618+-+Hípica&output=embed&zoom=15" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Localização da Lumiarte Esquadrias - Rua do Schneider, 618 - Hípica">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="logo-container mb-4">
+                        <img src="public/logo.jpeg" alt="Lumiarte Esquadrias" class="h-16 w-auto">
+                        <div>
+                            <h3 class="text-xl font-bold">Lumiarte</h3>
+                            <p class="text-sm text-red-400 font-medium">Esquadrias</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">
+                        Especialistas em serralheria e esquadrias de alumínio. Transformando projetos em realidade há mais de 15 anos.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Serviços</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Esquadrias de Alumínio</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Corrimãos de Aço Inox</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Armários de Alumínio</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Guarda Corpos</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Portões e Portões de Garagem</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Instalação Box de Banheiro</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Janelas em Alumínio</a></li>
+                        <li><a href="#servicos" class="hover:text-red-400 transition">Coifas para Churrasqueiras</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contato</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mr-3 text-red-400 mt-1"></i>
+                            <div>
+                                <div class="mb-1">Rua do Schneider, 618 - Hípica</div>
+                                <a href="https://share.google/WooT981YLKQooAQu3" target="_blank" class="hover:text-red-400 transition text-sm">
+                                    Ver no Google Maps
+                                </a>
+                            </div>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-red-400"></i>
+                            <a href="tel:+5511999999999" class="hover:text-red-400 transition">(11) 99999-9999</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fab fa-whatsapp mr-3 text-red-400"></i>
+                            <a href="https://wa.me/5511999999999" target="_blank" class="hover:text-red-400 transition">WhatsApp</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-red-400"></i>
+                            <a href="mailto:contato@lumiarte.com.br" class="hover:text-red-400 transition">contato@lumiarte.com.br</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Lumiarte Esquadrias. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = {
+                nome: document.getElementById('nome').value,
+                telefone: document.getElementById('telefone').value,
+                email: document.getElementById('email').value,
+                servico: document.getElementById('servico').value,
+                mensagem: document.getElementById('mensagem').value
+            };
+            
+            // Create WhatsApp message
+            const message = `Olá! Gostaria de solicitar um orçamento.\n\n` +
+                          `Nome: ${formData.nome}\n` +
+                          `Telefone: ${formData.telefone}\n` +
+                          `E-mail: ${formData.email}\n` +
+                          `Serviço: ${formData.servico}\n` +
+                          `Mensagem: ${formData.mensagem || 'N/A'}`;
+            
+            // Open WhatsApp (replace with actual phone number)
+            const whatsappUrl = `https://wa.me/5511999999999?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            // Reset form
+            this.reset();
+            
+            // Show success message
+            alert('Redirecionando para o WhatsApp! Por favor, envie a mensagem para finalizar sua solicitação.');
+        });
+
+        // Phone mask
+        document.getElementById('telefone').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length <= 11) {
+                value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+                e.target.value = value;
+            }
+        });
+
+        // Carousel functionality
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselIndicators = document.getElementById('carouselIndicators');
+
+        // Initialize indicators
+        function initIndicators() {
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('button');
+                indicator.className = 'carousel-indicator' + (i === 0 ? ' active' : '');
+                indicator.setAttribute('aria-label', `Ir para slide ${i + 1}`);
+                indicator.onclick = () => goToSlide(i);
+                carouselIndicators.appendChild(indicator);
+            }
+        }
+
+        // Update carousel position
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update indicators
+            const indicators = carouselIndicators.querySelectorAll('.carousel-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentSlide) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Move carousel
+        function moveCarousel(direction) {
+            currentSlide += direction;
+            
+            if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            } else if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            }
+            
+            updateCarousel();
+        }
+
+        // Go to specific slide
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Auto-play carousel (optional - uncomment to enable)
+        // let autoPlayInterval = setInterval(() => {
+        //     moveCarousel(1);
+        // }, 5000);
+
+        // Pause auto-play on hover (if auto-play is enabled)
+        // const carouselContainer = document.querySelector('.carousel-container');
+        // carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+        // carouselContainer.addEventListener('mouseleave', () => {
+        //     autoPlayInterval = setInterval(() => moveCarousel(1), 5000);
+        // });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) {
+                if (e.key === 'ArrowLeft') {
+                    moveCarousel(-1);
+                } else if (e.key === 'ArrowRight') {
+                    moveCarousel(1);
+                }
+            }
+        });
+
+        // Initialize carousel on page load
+        initIndicators();
+        updateCarousel();
+
+        // Lightbox functionality
+        function openLightbox(imageSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightboxImage');
+            lightboxImage.src = imageSrc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox(event) {
+            // Only close if clicking on the background or close button
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox.classList.contains('active')) {
+                    closeLightbox({ target: { id: 'lightbox' } });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
+
